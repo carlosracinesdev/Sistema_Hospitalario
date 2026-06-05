@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo Historial Clínico - Sistema Hospitalario</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <style>
+    body { background: #f4f7fe; font-family: 'Segoe UI', Arial, sans-serif; }
+    .form-card { border: none; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .form-control, .form-select { border-radius: 10px; padding: 10px 14px; border: 2px solid #e2e8f0; }
+    .form-control:focus, .form-select:focus { border-color: #0d6efd; box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15); }
+    .btn-custom { border-radius: 10px; font-weight: 600; padding: 10px 20px; }
+    .form-label { font-size: 13px; color: #6c757d; font-weight: 600; margin-bottom: 5px; }
+    textarea.form-control { resize: none; min-height: 90px; }
+  </style>
+</head>
+<body>
+
+<div class="container mt-5 mb-5" style="max-width: 800px;">
+  <div class="card form-card">
+    
+    <!-- Encabezado Clínico -->
+    <div class="card-header bg-primary text-white p-4" style="border-radius: 16px 16px 0 0;">
+      <h3 class="m-0"><i class="bi bi-file-earmark-medical-fill me-2"></i> Registrar Entrada de Historial Clínico</h3>
+    </div>
+    
+    <div class="card-body p-4">
+      <form method="POST">
+        
+        <!-- Asignación de Paciente y Médico en 2 columnas -->
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label"><i class="bi bi-person-fill text-primary"></i> Paciente</label>
+            <select name="paciente_id" class="form-select" required>
+              <option value="" disabled selected>Seleccione el paciente...</option>
+              {% for paciente in pacientes %}
+                <option value="{{ paciente.id }}">
+                  {{ paciente.nombres }} {{ paciente.apellidos }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          
+          <div class="col-md-6">
+            <label class="form-label"><i class="bi bi-heart-pulse-fill text-danger"></i> Médico Tratante</label>
+            <select name="medico_id" class="form-select" required>
+              <option value="" disabled selected>Seleccione el médico...</option>
+              {% for medico in medicos %}
+                <option value="{{ medico.id }}">
+                  {{ medico.nombres }} {{ medico.apellidos }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <hr class="text-muted my-4">
+
+        <!-- Diagnóstico -->
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-activity text-warning"></i> Diagnóstico Médico</label>
+          <textarea name="diagnostico" class="form-control" placeholder="Escriba detalladamente el diagnóstico actual del paciente..." required></textarea>
+        </div>
+
+        <!-- Tratamiento -->
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-capsule text-success"></i> Tratamiento / Prescripción</label>
+          <textarea name="tratamiento" class="form-control" placeholder="Medicamentos, dosis, terapias indicadas..."></textarea>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="mb-4">
+          <label class="form-label"><i class="bi bi-chat-left-text text-info"></i> Observaciones Adicionales</label>
+          <textarea name="observaciones" class="form-control" placeholder="Notas de control, evolución o recomendaciones generales..."></textarea>
+        </div>
+
+        <!-- Botones de Control -->
+        <div class="d-flex justify-content-end gap-2 border-top pt-3">
+          <a href="/historial" class="btn btn-light btn-custom">Cancelar</a>
+          <button type="submit" class="btn btn-primary btn-custom shadow-sm">
+            <i class="bi bi-check2-circle me-1"></i> Guardar Registro Clínico
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Pacientes - Sistema Hospitalario</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    body { background: #f4f7fe; font-family: 'Segoe UI', Arial, sans-serif; }
+    .main-card { border: none; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+    .search-input { border-radius: 12px 0 0 12px; border: 2px solid #e2e8f0; padding: 12px; }
+    .search-input:focus { border-color: #0d6efd; box-shadow: none; }
+    .search-btn { border-radius: 0 12px 12px 0; padding: 0 25px; font-weight: 600; }
+    
+    /* Estilos tabla premium */
+    .table-responsive { border-radius: 12px; overflow: hidden; }
+    .table thead { background-color: #2d3748; color: white; }
+    .table th { padding: 15px; font-weight: 600; border: none; }
+    .table td { padding: 14px 15px; vertical-align: middle; color: #4a5568; border-bottom: 1px solid #edf2f7; }
+    
+    .btn-action { border-radius: 8px; font-weight: 500; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-custom-back { border-radius: 10px; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+  <div class="card main-card shadow-sm mb-4">
+    
+    <div class="card-header bg-primary text-white p-4 d-flex justify-content-between align-items-center" style="border-radius: 16px 16px 0 0; border: none;">
+      <h3 class="m-0 d-flex align-items-center"><i class="bi bi-people-fill me-2"></i> Gestión de Pacientes</h3>
+      <div class="d-flex gap-2">
+        <a href="/dashboard" class="btn btn-light btn-sm fw-bold px-3 py-2" style="border-radius: 10px;">
+          <i class="bi bi-house-door-fill me-1"></i> Dashboard
+        </a>
+        <a href="/pacientes/crear" class="btn btn-success btn-sm fw-bold px-3 py-2 text-white" style="border-radius: 10px;">
+          <i class="bi bi-plus-lg me-1"></i> Nuevo Paciente
+        </a>
+      </div>
+    </div>
+
+    <div class="card-body p-4">
+      
+      <form method="GET" action="/pacientes" class="mb-4">
+        <div class="input-group">
+          <input type="text" name="buscar" class="form-control search-input" placeholder="Buscar por nombre, apellido, documento o correo...">
+          <button type="submit" class="btn btn-primary search-btn">
+            <i class="bi bi-search me-1"></i> Buscar
+          </button>
+        </div>
+      </form>
+
+      <div class="table-responsive shadow-sm">
+        <table class="table table-hover m-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Documento</th>
+              <th>Nombres</th>
+              <th>Apellidos</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in pacientes %}
+            <tr>
+              <td class="fw-bold text-secondary">#{{ p.id }}</td>
+              <td><span class="badge bg-light text-dark p-2 border">{{ p.documento }}</span></td>
+              <td>{{ p.nombres }}</td>
+              <td>{{ p.apellidos }}</td>
+              <td>
+                <div class="d-flex justify-content-center gap-1">
+                  <a href="/pacientes/editar/{{ p.id }}" class="btn btn-warning btn-sm text-white btn-action">
+                    <i class="bi bi-pencil-fill"></i> Editar
+                  </a>
+                  <a href="/pacientes/eliminar/{{ p.id }}" class="btn btn-danger btn-sm btn-action" onclick="return confirm('¿Está seguro de eliminar este paciente?')">
+                    <i class="bi bi-trash-fill"></i> Eliminar
+                  </a>
+                  <a href="/historial/{{ p.id }}" class="btn btn-info btn-sm text-white btn-action">
+                    <i class="bi bi-file-earmark-medical-fill"></i> Historial
+                  </a>
+                  <a href="/medicamentos/{{ p.id }}" class="btn btn-success btn-sm btn-action">
+                    <i class="bi bi-capsule"></i> Recetas
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+            {% if not pacientes %}
+            <tr>
+              <td colspan="5" class="text-center py-4 text-muted">
+                <i class="bi bi-emoji-frown d-block fs-2 mb-2"></i> No se encontraron pacientes registrados.
+              </td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="mb-5">
+    <a href="/dashboard" class="btn btn-secondary btn-custom-back px-4 py-2 shadow-sm">
+      <i class="bi bi-arrow-left me-1"></i> Volver al Dashboard
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>

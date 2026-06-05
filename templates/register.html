@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Paciente - Sistema Hospitalario</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #e6f2ff, #ffffff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 40px 0;
+    }
+
+    /* Tarjeta principal con el mismo estilo del login */
+    .register-card {
+      width: 100%;
+      max-width: 650px; /* Un poco más ancha para las dos columnas */
+      border: none;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 35px rgba(13, 110, 253, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .register-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(13, 110, 253, 0.2);
+    }
+
+    /* Encabezado premium */
+    .hospital-header {
+      background: linear-gradient(135deg, #198754, #0f6236); /* Color verde médico/salud */
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+    }
+
+    .hospital-header i {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .hospital-header h3 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    /* Inputs estilizados */
+    .form-label {
+      font-size: 13px;
+      color: #6c757d;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      padding: 10px 14px;
+      border: 2px solid #e2e8f0;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #198754;
+      box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.15);
+    }
+
+    /* Botones */
+    .btn-custom {
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-register {
+      background: #198754;
+      color: white;
+      border: none;
+    }
+
+    .btn-register:hover {
+      background: #146c43;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(25, 135, 84, 0.3);
+    }
+
+    .btn-back {
+      background-color: #f8f9fa;
+      color: #495057;
+      border: 2px solid #e2e8f0;
+    }
+
+    .btn-back:hover {
+      background-color: #e2e8f0;
+      color: #212529;
+    }
+
+    .small-text {
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container d-flex justify-content-center align-items-center">
+
+  <div class="card register-card shadow">
+    
+    <div class="hospital-header">
+      <i class="bi bi-person-plus-fill"></i>
+      <h3>Registro de Paciente</h3>
+      <p class="text-white-50 m-0 small-text" style="color: rgba(255,255,255,0.7) !important;">Crea tu cuenta para gestionar tus citas médicas</p>
+    </div>
+
+    <div class="card-body p-4">
+      <form method="POST" action="">
+        
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nombre Completo</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0" style="border-radius: 12px 0 0 12px; border: 2px solid #e2e8f0;"><i class="bi bi-person text-muted"></i></span>
+              <input type="text" name="nombre" class="form-control border-start-0" placeholder="Ej. Juan Pérez" required style="border-radius: 0 12px 12px 0;">
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Documento de Identidad</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0" style="border-radius: 12px 0 0 12px; border: 2px solid #e2e8f0;"><i class="bi bi-card-text text-muted"></i></span>
+              <input type="text" name="documento" class="form-control border-start-0" placeholder="Número de ID" required style="border-radius: 0 12px 12px 0;">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Teléfono / Celular</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0" style="border-radius: 12px 0 0 12px; border: 2px solid #e2e8f0;"><i class="bi bi-telephone text-muted"></i></span>
+              <input type="tel" name="telefono" class="form-control border-start-0" placeholder="Ej. 3001234567" required style="border-radius: 0 12px 12px 0;">
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Dirección de Residencia</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0" style="border-radius: 12px 0 0 12px; border: 2px solid #e2e8f0;"><i class="bi bi-geo-alt text-muted"></i></span>
+              <input type="text" name="direccion" class="form-control border-start-0" placeholder="Calle, Carrera, Barrio" required style="border-radius: 0 12px 12px 0;">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Correo Electrónico</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0" style="border-radius: 12px 0 0 12px; border: 2px solid #e2e8f0;"><i class="bi bi-envelope text-muted"></i></span>
+              <input type="email" name="correo" class="form-control border-start-0" placeholder="juan@correo.com" required style="border-radius: 0 12px 12px 0;">
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <label class="form-label">Contraseña de Seguridad</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0" style="border-radius: 12px 0 0 12px; border: 2px solid #e2e8f0;"><i class="bi bi-lock text-muted"></i></span>
+              <input type="password" name="password" class="form-control border-start-0" placeholder="••••••••" required style="border-radius: 0 12px 12px 0;">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-custom btn-register w-100 mb-3">
+          Finalizar Registro <i class="bi bi-check-circle-fill ms-1"></i>
+        </button>
+
+      </form>
+
+      <hr class="text-muted">
+
+      <div class="text-center mt-3">
+        <p class="small-text text-muted mb-2">¿Ya tienes un usuario registrado?</p>
+        <a href="/" class="btn btn-custom btn-back w-100">
+          <i class="bi bi-arrow-left-short"></i> Volver al Inicio de Sesión
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
